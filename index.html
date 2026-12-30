@@ -1,1 +1,781 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts & Theme Variables */
+        :root {
+            --gold-light: #ffeaa7;
+            --gold-mid: #f7c948;
+            --gold-dark: #d4a017;
+            --midnight-top: #070b1a;
+            --midnight-mid: #101935;
+            --midnight-bot: #1f172a;
+        }
 
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1a2342 0%, #0d1326 45%, #060913 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Background Canvases */
+        #starfield, #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        #fireworks-canvas {
+            z-index: 30;
+        }
+
+        /* Glowing Typography */
+        .gold-glow-text {
+            background: linear-gradient(135deg, #fff6d6 0%, #f7c948 45%, #e5a93c 75%, #fff0b8 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(247, 201, 72, 0.45));
+            animation: shimmerText 5s linear infinite;
+        }
+
+        @keyframes shimmerText {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(247, 201, 72, 0.22);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Countdown Card Flip/Pulse Effect */
+        .time-box {
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .time-box.tick {
+            transform: scale(1.06);
+            border-color: rgba(247, 201, 72, 0.65);
+            box-shadow: 0 0 22px rgba(247, 201, 72, 0.28);
+        }
+
+        /* Floating Lanterns & Hearts */
+        .floating-particle {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(var(--drift, 25px)) rotate(15deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Envelope Animation */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope-btn {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .envelope-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 14px 35px rgba(247, 201, 72, 0.35);
+        }
+        .letter-reveal {
+            animation: letterSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes letterSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(28px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Typewriter Cursor */
+        .cursor-blink::after {
+            content: '|';
+            color: #f7c948;
+            animation: blink 0.85s infinite;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Celebrate Button Pulse */
+        .btn-celebrate {
+            background: linear-gradient(135deg, #f7c948 0%, #e5a93c 100%);
+            color: #0b1021;
+            box-shadow: 0 0 25px rgba(247, 201, 72, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-celebrate:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 0 38px rgba(247, 201, 72, 0.65);
+        }
+        .btn-celebrate:active {
+            transform: scale(0.97);
+        }
+
+        /* Soft Ambient Glow Orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Modal Animation */
+        .modal-backdrop {
+            background: rgba(5, 8, 18, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(247, 201, 72, 0.35);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-between selection:bg-amber-400/30 selection:text-amber-100">
+
+    <!-- Ambient Dreamy Glow Orbs -->
+    <div class="glow-orb w-72 h-72 sm:w-96 sm:h-96 bg-amber-400 top-[-60px] left-1/2 -translate-x-1/2"></div>
+    <div class="glow-orb w-64 h-64 bg-indigo-500 bottom-10 -left-16"></div>
+    <div class="glow-orb w-64 h-64 bg-rose-500/70 top-1/2 -right-20"></div>
+
+    <!-- Starfield Canvas -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Fireworks Canvas (Overlay) -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Floating Lanterns & Hearts Container -->
+    <div id="particles-layer"></div>
+
+    <!-- Floating Customize Button (Corner) -->
+    <button id="open-editor-btn" aria-label="Edit Name & Message"
+        class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 glass-card rounded-full p-3 sm:px-4 sm:py-2.5 flex items-center gap-2 text-amber-200 hover:text-white hover:border-amber-300/60 transition-all duration-300 shadow-lg group">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+        </svg>
+        <span class="hidden sm:inline text-xs font-medium tracking-wide">Edit Name & Message</span>
+    </button>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 w-full max-w-3xl mx-auto px-5 py-12 sm:py-16 flex flex-col items-center text-center gap-10 sm:gap-12">
+
+        <!-- Hero Section -->
+        <header class="mt-4 sm:mt-2 flex flex-col items-center gap-3">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-amber-300/30 text-amber-200/90 text-xs sm:text-sm tracking-[0.2em] uppercase">
+                <span>✦</span>
+                <span>A Little Surprise For You</span>
+                <span>✦</span>
+            </div>
+
+            <p class="mt-4 text-slate-300/90 font-serif-elegant italic text-base sm:text-lg tracking-wide">
+                For My Dearest
+            </p>
+
+            <!-- Her Name prominently displayed -->
+            <h1 id="display-name" class="font-script text-6xl sm:text-7xl md:text-8xl gold-glow-text leading-tight px-4 select-none">
+                Pari
+            </h1>
+
+            <p class="max-w-md text-slate-300/85 text-sm sm:text-base font-light leading-relaxed mt-1">
+                2026 ka har pal khoobsurat tha, par ab <span class="text-amber-300 font-medium">2027</span> tumhare saath aur bhi khaas hone wala hai... ✨
+            </p>
+        </header>
+
+        <!-- Live Countdown Section -->
+        <section class="w-full max-w-xl flex flex-col items-center gap-4">
+            <div class="flex items-center gap-2 text-amber-200/80 text-xs sm:text-sm uppercase tracking-[0.22em]">
+                <span class="w-8 h-[1px] bg-gradient-to-r from-transparent to-amber-300/60"></span>
+                <span id="countdown-title">Counting Down to 2027</span>
+                <span class="w-8 h-[1px] bg-gradient-to-l from-transparent to-amber-300/60"></span>
+            </div>
+
+            <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full">
+                <!-- Days -->
+                <div id="box-days" class="time-box glass-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                    <span id="days" class="font-serif-elegant text-3xl sm:text-5xl font-bold text-amber-200 tabular-nums">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-slate-300/75 mt-1">Days</span>
+                </div>
+                <!-- Hours -->
+                <div id="box-hours" class="time-box glass-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                    <span id="hours" class="font-serif-elegant text-3xl sm:text-5xl font-bold text-amber-200 tabular-nums">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-slate-300/75 mt-1">Hours</span>
+                </div>
+                <!-- Minutes -->
+                <div id="box-minutes" class="time-box glass-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                    <span id="minutes" class="font-serif-elegant text-3xl sm:text-5xl font-bold text-amber-200 tabular-nums">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-slate-300/75 mt-1">Mins</span>
+                </div>
+                <!-- Seconds -->
+                <div id="box-seconds" class="time-box glass-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                    <span id="seconds" class="font-serif-elegant text-3xl sm:text-5xl font-bold text-amber-300 tabular-nums">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-slate-300/75 mt-1">Secs</span>
+                </div>
+            </div>
+
+            <!-- Celebrate 2027 Message (Shown if countdown reaches 0) -->
+            <div id="new-year-banner" class="hidden w-full glass-card rounded-2xl py-5 px-4 border-amber-400/50">
+                <h2 class="font-script text-4xl sm:text-5xl gold-glow-text">Happy New Year 2027! 🎉</h2>
+                <p class="text-slate-200 text-sm sm:text-base mt-1">Naya saal mubarak ho meri jaan ✨</p>
+            </div>
+
+            <p class="text-[11px] text-slate-400/80 tracking-wider">1 January 2027 • 00:00:00 IST</p>
+        </section>
+
+        <!-- Interactive Love Letter / Personal Message Section -->
+        <section class="w-full max-w-xl flex flex-col items-center gap-5">
+            
+            <!-- Sealed Envelope Trigger -->
+            <div id="envelope-container" class="envelope-wrapper w-full flex flex-col items-center">
+                <button id="open-letter-btn" 
+                    class="envelope-btn glass-card rounded-3xl px-7 py-6 sm:px-10 sm:py-7 w-full max-w-sm flex flex-col items-center gap-3 border-amber-300/35 hover:border-amber-300/80 cursor-pointer group">
+                    <div class="relative flex items-center justify-center w-16 h-16 rounded-full bg-amber-400/15 border border-amber-300/40 group-hover:scale-110 transition-transform duration-300">
+                        <!-- Custom SVG Sealed Envelope Icon -->
+                        <svg class="w-8 h-8 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-rose-400 text-lg animate-bounce">❤️</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-amber-200 font-serif-elegant text-xl tracking-wide">Open Your Letter 💌</span>
+                        <span class="text-slate-300/70 text-xs mt-1">Tumhare liye kuch dil se likha hai...</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Revealed Letter Card -->
+            <div id="letter-card" class="hidden w-full glass-card rounded-3xl p-6 sm:p-9 text-left relative overflow-hidden border-amber-300/40">
+                <!-- Decorative Corner Sparkles -->
+                <span class="absolute top-4 right-5 text-amber-300/40 text-xl select-none">✦</span>
+                <span class="absolute bottom-4 left-5 text-amber-300/30 text-lg select-none">✨</span>
+
+                <div class="flex items-center justify-between border-b border-amber-200/15 pb-3 mb-5">
+                    <span class="font-script text-3xl text-amber-200" id="letter-salutation">Meri Pyari Pari,</span>
+                    <button id="close-letter-btn" class="text-xs text-slate-400 hover:text-amber-200 transition-colors px-2 py-1 rounded-lg hover:bg-white/5">
+                        Fold ✕
+                    </button>
+                </div>
+
+                <!-- Typewriter Message Body -->
+                <div id="letter-text" class="text-slate-100/90 text-sm sm:text-base leading-relaxed sm:leading-loose whitespace-pre-line font-light min-h-[120px]"></div>
+
+                <div id="letter-signature" class="mt-6 pt-4 border-t border-amber-200/15 flex items-center justify-between opacity-0 transition-opacity duration-1000">
+                    <span class="text-xs text-amber-200/70 tracking-widest uppercase">Always Yours</span>
+                    <span id="display-sender-sig" class="font-script text-2xl text-amber-300">— Hamesha tumhara, Vasu ❤️</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Celebrate / Fireworks Button -->
+        <div class="pt-2">
+            <button id="celebrate-btn" class="btn-celebrate rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold tracking-wide flex items-center gap-2.5 cursor-pointer">
+                <span>Celebrate 2027! ✨</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="relative z-10 w-full py-6 text-center text-xs text-slate-400/60 tracking-wide">
+        Made with endless love by <span id="display-sender-footer" class="text-amber-200/80">Vasu</span> for <span id="display-recipient-footer" class="text-amber-200/80">Pari</span> 🌙
+    </footer>
+
+    <!-- Customize Name & Message Modal -->
+    <div id="editor-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl w-full max-w-md p-6 sm:p-7 border-amber-300/35 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-serif-elegant text-xl text-amber-200">Personalize Surprise ✨</h3>
+                <button id="close-editor-btn" class="text-slate-400 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-name" class="block text-xs text-amber-200/80 uppercase tracking-wider mb-1.5">Her Name</label>
+                        <input type="text" id="input-name" maxlength="40" placeholder="e.g., Pari"
+                            class="w-full rounded-xl bg-slate-950/60 border border-amber-200/25 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300 transition-colors">
+                    </div>
+                    <div>
+                        <label for="input-from" class="block text-xs text-amber-200/80 uppercase tracking-wider mb-1.5">Your Name</label>
+                        <input type="text" id="input-from" maxlength="40" placeholder="e.g., Vasu"
+                            class="w-full rounded-xl bg-slate-950/60 border border-amber-200/25 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300 transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-msg" class="block text-xs text-amber-200/80 uppercase tracking-wider mb-1.5">Personal Message</label>
+                    <textarea id="input-msg" rows="5" placeholder="Write something heartfelt..."
+                        class="w-full rounded-xl bg-slate-950/60 border border-amber-200/25 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300 transition-colors resize-none"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button id="save-editor-btn" class="flex-1 btn-celebrate rounded-xl py-2.5 text-sm font-semibold cursor-pointer">
+                        Save Changes
+                    </button>
+                    <button id="copy-link-btn" class="flex-1 glass-card rounded-xl py-2.5 text-sm text-amber-200 hover:bg-amber-400/15 border-amber-300/35 transition-colors cursor-pointer">
+                        Copy Share Link 🔗
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-intrusive Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="glass-card rounded-full px-5 py-2.5 text-xs sm:text-sm text-amber-200 border-amber-300/40 shadow-xl whitespace-nowrap" id="toast-text">
+            Link copied! ✨
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. STATE, URL PARAMS & DEFAULT PERSONAL MESSAGE
+        ========================================================= */
+        const defaultName = "Pari";
+        const defaultFrom = "Vasu";
+        const defaultMessage = `Pari,\n\nNaya saal 2027 aa raha hai, aur main bas itna kehna chahta hoon ki meri zindagi ki sabse khoobsurat cheez tum ho. Tumhari ek muskaan mere poore din ko roshan kar deti hai.\n\n2026 ki har woh yaad jo maine tumhare saath bitayi, mere dil ke bahut kareeb hai. Dua karta hoon ki aane wala saal tumhare liye dher saari khushiyan, sukoon aur woh sab kuch lekar aaye jo tumhara dil chahta hai.\n\nHamesha aise hi muskurati rehna, meri jaan. Happy New Year 2027!\n\n— Hamesha tumhara, Vasu ❤️`;
+
+        let currentName = defaultName;
+        let currentFrom = defaultFrom;
+        let currentMessage = defaultMessage;
+        let typewriterTimer = null;
+
+        // Read URL Parameters (?name=...&from=...&msg=...)
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const urlName = params.get('name');
+            const urlFrom = params.get('from');
+            const urlMsg = params.get('msg');
+
+            if (urlName && urlName.trim()) currentName = urlName.trim();
+            if (urlFrom && urlFrom.trim()) currentFrom = urlFrom.trim();
+            if (urlMsg && urlMsg.trim()) currentMessage = urlMsg.trim();
+
+            updatePersonalUI();
+        }
+
+        function updatePersonalUI() {
+            document.getElementById('display-name').textContent = currentName;
+            document.getElementById('letter-salutation').textContent = `Meri Pyari ${currentName},`;
+            document.getElementById('display-sender-sig').textContent = `— Hamesha tumhara, ${currentFrom} ❤️`;
+            document.getElementById('display-sender-footer').textContent = currentFrom;
+            document.getElementById('display-recipient-footer').textContent = currentName;
+            document.title = `Happy New Year 2027, ${currentName} ✨`;
+        }
+
+        // Toast Helper (replaces alert())
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        /* =========================================================
+           2. LIVE NEW YEAR 2027 COUNTDOWN (IST: UTC+05:30)
+        ========================================================= */
+        const targetDate = new Date("2027-01-01T00:00:00+05:30").getTime();
+        let prevValues = { d: -1, h: -1, m: -1, s: -1 };
+        let hasCelebratedZero = false;
+
+        function padZero(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        function animateTick(boxId) {
+            const box = document.getElementById(boxId);
+            if (!box) return;
+            box.classList.add('tick');
+            setTimeout(() => box.classList.remove('tick'), 280);
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown-grid').classList.add('hidden');
+                document.getElementById('countdown-title').textContent = "It's 2027!";
+                document.getElementById('new-year-banner').classList.remove('hidden');
+                if (!hasCelebratedZero) {
+                    hasCelebratedZero = true;
+                    launchCelebrationBurst();
+                }
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            if (days !== prevValues.d) {
+                document.getElementById('days').textContent = padZero(days);
+                animateTick('box-days');
+                prevValues.d = days;
+            }
+            if (hours !== prevValues.h) {
+                document.getElementById('hours').textContent = padZero(hours);
+                animateTick('box-hours');
+                prevValues.h = hours;
+            }
+            if (minutes !== prevValues.m) {
+                document.getElementById('minutes').textContent = padZero(minutes);
+                animateTick('box-minutes');
+                prevValues.m = minutes;
+            }
+            if (seconds !== prevValues.s) {
+                document.getElementById('seconds').textContent = padZero(seconds);
+                animateTick('box-seconds');
+                prevValues.s = seconds;
+            }
+        }
+
+        /* =========================================================
+           3. INTERACTIVE SEALED ENVELOPE & TYPEWRITER
+        ========================================================= */
+        const openLetterBtn = document.getElementById('open-letter-btn');
+        const closeLetterBtn = document.getElementById('close-letter-btn');
+        const envelopeContainer = document.getElementById('envelope-container');
+        const letterCard = document.getElementById('letter-card');
+        const letterTextEl = document.getElementById('letter-text');
+        const letterSignatureEl = document.getElementById('letter-signature');
+
+        function startTypewriter(text) {
+            clearInterval(typewriterTimer);
+            letterTextEl.textContent = '';
+            letterTextEl.classList.add('cursor-blink');
+            letterSignatureEl.classList.remove('opacity-100');
+            letterSignatureEl.classList.add('opacity-0');
+
+            let idx = 0;
+            const speed = 28; // ms per character
+            typewriterTimer = setInterval(() => {
+                if (idx < text.length) {
+                    letterTextEl.textContent += text.charAt(idx);
+                    idx++;
+                } else {
+                    clearInterval(typewriterTimer);
+                    letterTextEl.classList.remove('cursor-blink');
+                    letterSignatureEl.classList.remove('opacity-0');
+                    letterSignatureEl.classList.add('opacity-100');
+                }
+            }, speed);
+        }
+
+        openLetterBtn.addEventListener('click', () => {
+            envelopeContainer.classList.add('hidden');
+            letterCard.classList.remove('hidden');
+            letterCard.classList.add('letter-reveal');
+            startTypewriter(currentMessage);
+            spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.35);
+        });
+
+        closeLetterBtn.addEventListener('click', () => {
+            clearInterval(typewriterTimer);
+            letterCard.classList.add('hidden');
+            letterCard.classList.remove('letter-reveal');
+            envelopeContainer.classList.remove('hidden');
+        });
+
+        /* =========================================================
+           4. CUSTOMIZE MODAL & SHAREABLE LINK
+        ========================================================= */
+        const editorModal = document.getElementById('editor-modal');
+        const openEditorBtn = document.getElementById('open-editor-btn');
+        const closeEditorBtn = document.getElementById('close-editor-btn');
+        const saveEditorBtn = document.getElementById('save-editor-btn');
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const inputName = document.getElementById('input-name');
+        const inputFrom = document.getElementById('input-from');
+        const inputMsg = document.getElementById('input-msg');
+
+        openEditorBtn.addEventListener('click', () => {
+            inputName.value = currentName;
+            inputFrom.value = currentFrom;
+            inputMsg.value = currentMessage;
+            editorModal.classList.remove('hidden');
+        });
+
+        closeEditorBtn.addEventListener('click', () => {
+            editorModal.classList.add('hidden');
+        });
+
+        editorModal.addEventListener('click', (e) => {
+            if (e.target === editorModal) editorModal.classList.add('hidden');
+        });
+
+        saveEditorBtn.addEventListener('click', () => {
+            const newName = inputName.value.trim();
+            const newFrom = inputFrom.value.trim();
+            const newMsg = inputMsg.value.trim();
+            if (newName) currentName = newName;
+            if (newFrom) currentFrom = newFrom;
+            if (newMsg) currentMessage = newMsg;
+
+            updatePersonalUI();
+            if (!letterCard.classList.contains('hidden')) {
+                startTypewriter(currentMessage);
+            }
+            editorModal.classList.add('hidden');
+            showToast('Changes saved! ✨');
+        });
+
+        copyLinkBtn.addEventListener('click', () => {
+            const nameVal = inputName.value.trim() || currentName;
+            const fromVal = inputFrom.value.trim() || currentFrom;
+            const msgVal = inputMsg.value.trim() || currentMessage;
+            const url = new URL(window.location.href);
+            url.searchParams.set('name', nameVal);
+            url.searchParams.set('from', fromVal);
+            url.searchParams.set('msg', msgVal);
+
+            // Clipboard fallback using execCommand('copy') for iFrame safety
+            const tempInput = document.createElement('textarea');
+            tempInput.value = url.toString();
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Shareable link copied! Send it to her 💌');
+            } catch (err) {
+                showToast('Could not copy automatically.');
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        /* =========================================================
+           5. TWINKLING STARFIELD CANVAS
+        ========================================================= */
+        const starCanvas = document.getElementById('starfield');
+        const starCtx = starCanvas.getContext('2d');
+        let stars = [];
+
+        function resizeCanvases() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            starCanvas.width = w;
+            starCanvas.height = h;
+            fwCanvas.width = w;
+            fwCanvas.height = h;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(Math.floor((starCanvas.width * starCanvas.height) / 9000), 140);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * starCanvas.width,
+                    y: Math.random() * starCanvas.height,
+                    r: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.004,
+                    isGold: Math.random() > 0.72
+                });
+            }
+        }
+
+        function drawStars() {
+            starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+            for (let s of stars) {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0.1) s.speed = -s.speed;
+                starCtx.beginPath();
+                starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                starCtx.fillStyle = s.isGold
+                    ? `rgba(255, 226, 138, ${Math.max(0, s.alpha)})`
+                    : `rgba(255, 255, 255, ${Math.max(0, s.alpha * 0.85)})`;
+                starCtx.fill();
+            }
+        }
+
+        /* =========================================================
+           6. FLOATING LANTERNS, HEARTS & BOKEH PARTICLES
+        ========================================================= */
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-layer');
+            const symbols = ['✨', '💛', '🏮', '✦', '•', '🤍'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-particle select-none';
+                const sym = symbols[i % symbols.length];
+                el.textContent = sym;
+                el.style.left = Math.random() * 96 + 'vw';
+                el.style.fontSize = sym === '•' ? (Math.random() * 22 + 12) + 'px' : (Math.random() * 14 + 12) + 'px';
+                if (sym === '•') {
+                    el.style.color = 'rgba(247, 201, 72, 0.35)';
+                    el.style.filter = 'blur(2px)';
+                }
+                const duration = Math.random() * 12 + 14;
+                el.style.animationDuration = duration + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                el.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+                container.appendChild(el);
+            }
+        }
+
+        /* =========================================================
+           7. FIREWORKS & CONFETTI BURST CANVAS
+        ========================================================= */
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let sparks = [];
+
+        const palette = ['#ffeaa7', '#f7c948', '#ffffff', '#ff9f43', '#fd79a8', '#ffd32a'];
+
+        function spawnFirework(x, y) {
+            const count = 48;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const speed = Math.random() * 5.2 + 1.8;
+                sparks.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.016 + 0.012,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    size: Math.random() * 2.8 + 1.2
+                });
+            }
+        }
+
+        function launchCelebrationBurst() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const rx = w * (0.18 + Math.random() * 0.64);
+                    const ry = h * (0.18 + Math.random() * 0.42);
+                    spawnFirework(rx, ry);
+                }, i * 280);
+            }
+        }
+
+        function drawFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const p = sparks[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.06; // subtle gravity
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fillStyle = p.color;
+                fwCtx.globalAlpha = Math.max(0, p.alpha);
+                fwCtx.fill();
+            }
+            fwCtx.globalAlpha = 1;
+        }
+
+        document.getElementById('celebrate-btn').addEventListener('click', () => {
+            launchCelebrationBurst();
+        });
+
+        /* =========================================================
+           8. MAIN ANIMATION LOOP & INIT
+        ========================================================= */
+        function animate() {
+            drawStars();
+            drawFireworks();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvases);
+
+        window.onload = function () {
+            loadFromURL();
+            resizeCanvases();
+            createFloatingParticles();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            animate();
+        };
+    </script>
+</body>
+</html>
